@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>프랑스</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .auth-buttons {
+            position: absolute;
+            right: 20px;
+            top: 150px;
+            transform: none;  /* 세로 가운데 정렬 */
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-buttons a {
+            background-color: #f8eee3;
+            color: black;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .auth-buttons a:hover {
+            background-color: #f0d9c1;
+        }
+
+        /* 상단 고정 헤더 */
+        .country-header {
+            position: sticky;
+            text-align: center;
+            top: 0;
+            background-color: white;
+            padding: 20px;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 2px solid black;
+            z-index: 100;
+        }
+            /* 헤더 국기 이미지 */
+        .country-header img {
+            height: 40px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        /* 네비게이션 탭 */
+        .nav-tab {
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid black;
+            background-color: white;
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .nav-tab a {
+            padding: 12px 100px;
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+        }
+
+        .nav-tab a:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* 본문 섹션 */
+        .section {
+            padding: 30px;
+            scroll-margin-top: 120px;
+        }
+
+        /* 명소 카드 (사진 왼쪽, 글 오른쪽) */
+        .place-card {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .place-card img {
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .place-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .place-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-buttons">
+        <a href="index.html">홈으로 돌아가기</a>
+    </div>
+    <div class="country-header">
+        <img src="프랑스국기.png" alt="프랑스 국기">
+        프랑스
+    </div>
+
+    <!-- 네비 탭 -->
+    <div class="nav-tab">
+        <a href="#spots">관광명소</a>
+        <a href="#food">대표음식</a>
+        <a href="#climate">기후</a>
+        <a href="#features">특징</a>
+    </div>
+
+    <!-- 관광명소 섹션 -->
+    <div class="section" id="spots">
+        <h2>관광명소</h2><br>
+
+        <div class="place-card">
+            <img src="에펠탑.jpg" alt="에펠탑 사진">
+            <div class="place-info">
+                <h3>에펠탑 (Tour Eiffel)</h3>
+                <p>1889년 파리 만국박람회를 기념해 건축가 구스타브 에펠이 설계한 높이 330m의 철제 탑입니다. 프랑스를 대표하는 랜드마크로 매일 전 세계 수많은 관광객이 찾습니다.</p>
+                <p>낮에는 샹드마르스 공원에서 올려다보는 우아한 실루엣이, 밤에는 매 정시마다 5분간 펼쳐지는 황금빛 조명쇼가 압권입니다. 2층 또는 최상층 전망대에서 파리 전경을 한눈에 내려다볼 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="루브르_박물관.jpg" alt="루브르 박물관">
+            <div class="place-info">
+                <h3>루브르 박물관 (Musée du Louvre)</h3>
+                <p>세계 3대 박물관 중 하나로, 모나리자와 밀로의 비너스 등 인류 역사의 걸작 35,000여 점을 소장하고 있습니다. 옛 왕궁 건물에 자리하며 유리 피라미드 입구로도 유명합니다.</p>
+                <p>내부를 완전히 둘러보려면 며칠이 걸릴 만큼 방대합니다. 화요일은 휴관이며, 방문 1~2개월 전 사전 예약을 강력히 권장합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="베르사유_궁전.jpg" alt="베르사유 궁전">
+            <div class="place-info">
+                <h3>베르사유 궁전 (Château de Versailles)</h3>
+                <p>루이 14세가 절대 왕정의 위엄을 상징하기 위해 증축한 궁전으로, 수백 개의 방과 광활한 정원이 어우러진 인류 역사상 가장 화려한 건축물 중 하나입니다.</p>
+                <p>금빛 장식이 가득한 '거울의 방(Galerie des Glaces)'이 핵심 볼거리입니다. 파리에서 RER C선을 타면 약 40분 만에 도착할 수 있어 당일치기 여행으로도 인기입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="몽생미셸.jpg" alt="몽생미셸">
+            <div class="place-info">
+                <h3>몽생미셸 (Mont-Saint-Michel)</h3>
+                <p>밀물 때 바다로 둘러싸이는 신비로운 섬 위에 중세 수도원이 우뚝 솟아 있는 프랑스 북서부의 절경입니다. 유네스코 세계문화유산으로, 조수간만의 차가 유럽 최대 수준이어서 시간대에 따라 전혀 다른 풍경을 선사합니다.</p>
+                <p>섬 내부 골목을 거닐며 중세 분위기를 느끼고, 정상 수도원에서 내려다보는 전경은 평생 잊을 수 없는 장관입니다. 파리에서 TGV와 버스를 이용해 약 3시간이면 도착합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="니스_코트다쥐르.jpg" alt="니스 코트다쥐르">
+            <div class="place-info">
+                <h3>니스 & 코트다쥐르 (Côte d'Azur)</h3>
+                <p>지중해 해안을 따라 약 3.5km 뻗은 '프롬나드 데 장글레'는 세계에서 가장 아름다운 해안 산책로 중 하나입니다. 에메랄드빛 바다와 고급 리조트, 카지노, 레스토랑이 즐비한 화려한 휴양지입니다.</p>
+                <p>인근의 칸에서는 매년 5월 세계적인 칸 영화제가 열리며, 향수의 도시 그라스와 모나코 왕국도 근교에 위치합니다. 6월~9월 초가 여행 최적기입니다.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 대표음식 섹션 -->
+    <div class="section" id="food">
+        <h2>대표음식</h2><br>
+
+        <div class="place-card">
+            <img src="바게트.jpg" alt="바게트">
+            <div class="place-info">
+                <h3>바게트 (Baguette)</h3>
+                <p>밀가루, 물, 효모, 소금 단 4가지 재료로 만드는 프랑스의 영혼 같은 빵입니다. 겉은 바삭하고 속은 촉촉하며, 프랑스인들은 매일 아침 빵집에서 갓 구운 바게트를 사는 것을 일상으로 삼습니다.</p>
+                <p>치즈나 버터와 함께 먹거나 샌드위치로도 즐기며, 세계인들이 사랑하는 프랑스의 상징적인 음식입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="크루아상.jpg" alt="크루아상">
+            <div class="place-info">
+                <h3>크루아상 (Croissant)</h3>
+                <p>겹겹이 쌓인 버터 페이스트리의 결정체로, 오스트리아에서 기원했지만 19세기 프랑스 제빵사들이 완성한 프랑스의 대표 아침 식사입니다. 얇고 바삭한 황금빛 껍질 아래 부드럽고 가벼운 내부가 특징입니다.</p>
+                <p>카페오레와 함께 먹는 것이 정석이며, 파리의 어느 카페를 방문해도 빠지지 않는 메뉴입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="비프_부르기뇽.jpg" alt="비프 부르기뇽">
+            <div class="place-info">
+                <h3>비프 부르기뇽 (Bœuf Bourguignon)</h3>
+                <p>프랑스 부르고뉴 지방에서 유래한 소고기 스튜입니다. 소고기를 레드와인, 진주 양파, 버섯, 당근과 함께 수 시간 푹 끓여 만들며, 깊고 진한 풍미가 일품입니다.</p>
+                <p>현재는 전 세계 프랑스 레스토랑의 대표 메뉴로 자리 잡았으며, 프랑스 가정식의 정수로 꼽히는 음식입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="마카롱.jpg" alt="마카롱">
+            <div class="place-info">
+                <h3>마카롱 (Macaron)</h3>
+                <p>머랭, 백설탕, 아몬드 가루로 만든 파리의 상징적인 과자입니다. 형형색색의 앙증맞은 모양과 다양한 필링이 특징으로, 여행자들에게 특히 큰 인기를 끕니다.</p>
+                <p>파리의 유명 파티스리 라뒤레(Ladurée)와 피에르 에르메(Pierre Hermé)의 마카롱이 세계적으로 유명합니다.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section" id="climate">
+        <h2>기후</h2>
+        <div class="climate-container">
+            <p class="climate-intro">🌤 프랑스의 계절별 종합 기온 변화 및 추이 콤보 그래프입니다.</p>
+            <div class="chart-box-wrap">
+                <canvas id="italyComboChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 특징 섹션 -->
+    <div class="section" id="features">
+        <h2>특징</h2><br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>① 세계 최고의 관광 대국</strong><br>
+            연간 약 9천만 명이 방문하는 지구상에서 가장 많이 찾는 나라입니다. 파리라는 압도적인 도시를 중심으로 지중해 해안, 알프스 산악, 그림 같은 농촌 마을까지 지역마다 다양한 매력이 공존합니다.
+        </p>
+        <br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>② 예술과 문화의 중심지</strong><br>
+            루브르, 오르세, 퐁피두 등 세계 최고 수준의 미술관이 즐비하며, 인상주의·낭만주의 등 수많은 예술 사조가 프랑스에서 탄생했습니다. 패션, 영화(칸 영화제), 문학 등 모든 문화 분야에서 세계적 영향력을 발휘합니다.
+        </p>
+        <br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>③ 미식과 와인의 나라</strong><br>
+            보르도, 부르고뉴, 샹파뉴 등 세계적 와인 산지를 보유하며, 프랑스 요리는 유네스코 인류무형문화유산으로 등재되어 있습니다. 500종 이상의 치즈와 세계 최다 수준의 미슐랭 스타 레스토랑을 보유한 명실상부한 미식의 나라입니다.
+        </p>
+        <br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>④ 유네스코 세계유산의 보고</strong><br>
+            몽생미셸, 베르사유 궁전, 루아르 계곡의 성들, 카르카손 요새 등 52개의 유네스코 세계유산을 보유하고 있습니다. 수천 년의 역사가 나라 곳곳에 살아 숨 쉽니다.
+        </p>
+        <br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>⑤ 스포츠 강국</strong><br>
+            1998년과 2018년 FIFA 월드컵 우승국으로, 킬리안 음바페 등 세계적인 스타를 다수 배출했습니다. 투르 드 프랑스(사이클), 롤랑가로스(테니스) 등 세계적인 스포츠 이벤트의 개최지이기도 합니다.
+        </p>
+    </div>
+    <iframe
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/cm_8CD8ZCKA"
+    allow="autoplay"
+    allowfullscreen>
+</iframe>
+
+<script>
+    // 변수명을 franceComboChart로 변경하여 직관성을 높였습니다.
+    const ctx = document.getElementById('franceComboChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            // 프랑스 기후 텍스트에 맞춘 라벨 설정
+            labels: ['봄(4-6월)', '여름(7-8월)', '가을(9-10월)', '겨울(11-3월)'],
+            datasets: [
+                {
+                    // 1단계: 최저 기온 추이선 (선형 그래프)
+                    type: 'line',
+                    label: '평균 최저 기온 (°C)',
+                    data: [10, 18, 10, 2], // 텍스트에 명시된 계절별 최저 기온 반영
+                    borderColor: '#1976d2',
+                    borderWidth: 4,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#1976d2',
+                    pointBorderWidth: 3,
+                    pointRadius: 6,
+                    fill: false,
+                    tension: 0.2, // 직선보다 자연스러운 곡선 효과를 위해 살짝 수정
+                    order: 1
+                },
+                {
+                    // 2단계: 최고 기온 분포 (끝이 둥근 막대그래프)
+                    type: 'bar',
+                    label: '평균 최고 기온 (°C)',
+                    data: [18, 28, 18, 8], // 텍스트에 명시된 계절별 최고 기온 반영
+                    backgroundColor: [
+                        '#66bb6a', // 봄 - 싱그러운 연두/그린 계열
+                        '#f44336', // 여름 - 무더운 레드
+                        '#ffa726', // 가을 - 은은한 오렌지/브라운 계열
+                        '#29b6f6'  // 겨울 - 차가운 블루 계열
+                    ],
+                    borderRadius: {
+                        topLeft: 15,
+                        topRight: 15,
+                        bottomLeft: 0,
+                        bottomRight: 0
+                    },
+                    borderSkipped: false,
+                    barPercentage: 0.4,
+                    order: 2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false } // 상단 범례 생략 유지
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { display: false },
+                    ticks: { display: false } // 깔끔한 연출 유지 (필요 시 true로 변경 가능)
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: {
+                        color: '#333333', // 가독성을 위해 텍스트 색상을 조금 더 차분하게 조정
+                        font: { size: 13, weight: 'bold' }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

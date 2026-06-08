@@ -1,0 +1,198 @@
+<!DOCTYPE html> 
+<meta charset="UTF-8">
+<html lang="ko">
+    
+<head>
+    <title>6조 팀 과제</title>
+    <link rel="stylesheet" href="index_css.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&display=swap" rel="stylesheet">
+</head>
+<div>
+    <header>
+        <b>6조 여행사</b>
+        <br>
+<div class="auth-buttons" id="auth-buttons">
+        <a href="login.html">로그인</a>
+        <a href="signup.html">회원가입</a>
+</div>
+<span id="welcome-msg"></span>
+    </header>
+    
+    <script>
+      window.onload = function() {
+      const user = localStorage.getItem('user'); 
+      if (user) {
+        document.getElementById('welcome-msg').innerText = user + "님 환영합니다! 🎉";
+        document.getElementById('auth-buttons').style.display = 'none'; 
+         }  else {
+        document.getElementById('welcome-msg').style.display = 'none'; 
+    }
+        }
+   </script>
+       
+    <!-- ── 퀵링크 바 (배너 바로 아래) ── -->
+    <div class="quick-links">
+        <a href="https://flight.naver.com/" target="_blank">
+            항공권
+        </a>
+        <a href="https://hotels.naver.com/" target="_blank">
+            호텔
+        </a>
+        <a href="https://www.google.com/finance/quote/USD-KRW" target="_blank">
+            환율
+        </a>
+        <a href="https://www.omio.co.kr/buses?gad_source=1&gad_campaignid=19795156273&gbraid=0AAAAAoKnnizHW1VBGKLJC3qCeWSQPpMB6&gclid=Cj0KCQjwlerQBhDMARIsAB16H-XTnbomcM78hO75ReS-70YiFT7b0yc4NDCfC0UAAgTLF7lGXrBAdPoaAq65EALw_wcB" target="_blank">
+           교통편
+        </a>
+        <button onclick="document.querySelector('.map-overlay').classList.add('active')">
+            지도
+        </button>
+    </div>
+
+    <!-- ── 세계지도 모달 ── -->
+    <div class="map-overlay" onclick="if(event.target===this) this.classList.remove('active')">
+        <div class="map-modal">
+            <button class="map-close" onclick="document.querySelector('.map-overlay').classList.remove('active')">✕</button>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d29000000!2d0!3d20!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sko!2skr!4v1700000000000!5m2!1sko!2skr"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+    <div class="intro">
+       <p>세상 어디든, <b>6조 여행사</b>와 함께</p>
+    </div>
+</div>
+  
+
+<div style="display:flex; justify-content:center; width:100%; margin:0; padding:0px; font-family:sans-serif;">
+    <!-- 슬라이더 영역 -->
+    <div style="width: 850px; margin: 0 auto; background:#f5f5f5; border-radius:12px; padding:20px;">
+    <div style="position:relative;">
+      <img id="slide" src="spain.png" alt=""
+        style="width:100%; height:auto; object-fit:cover; border-radius:12px; display:block;">
+
+      <!-- 왼쪽 버튼 -->
+      <button onclick="move(-1)" style="position:absolute; top:50%; left:12px; transform:translateY(-50%);
+        background:rgba(0,0,0,0.4); color:white; border:none; border-radius:50%;
+        width:40px; height:40px; font-size:24px; cursor:pointer;">‹</button>
+
+      <!-- 오른쪽 버튼 -->
+      <button onclick="move(1)" style="position:absolute; top:50%; right:12px; transform:translateY(-50%);
+        background:rgba(0,0,0,0.4); color:white; border:none; border-radius:50%;
+        width:40px; height:40px; font-size:24px; cursor:pointer;">›</button>
+    </div>
+
+    <!-- 점 인디케이터 -->
+    <div id="dots" style="text-align:center; margin-top:10px;"></div>
+
+    <!-- 사진 번호 -->
+    <div id="counter" style="text-align:center; color:#888; font-size:13px; margin-top:6px;"></div>
+</div>
+
+  <script>
+    
+    const images = ["spain.png", "france.png", "italy.png", "usa.png"];
+
+    let current = 0;
+    let timer;
+
+    function showSlide() {
+      document.getElementById("slide").src = images[current];
+      document.getElementById("counter").textContent = `${current + 1} / ${images.length}`;
+
+      document.getElementById("dots").innerHTML = images.map((_, i) => `
+        <span onclick="goTo(${i})" style="
+          display:inline-block; width:10px; height:10px; border-radius:50%;
+          margin:0 4px; cursor:pointer;
+          background:${i === current ? '#333' : '#ccc'};
+        "></span>
+      `).join("");
+    }
+
+    function move(dir) {
+      current = (current + dir + images.length) % images.length;
+      showSlide();
+      restartTimer();
+    }
+
+    function goTo(i) {
+      current = i;
+      showSlide();
+      restartTimer();
+    }
+
+    function restartTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => move(1), 3000);
+    }
+
+    // 시작
+    showSlide();
+    restartTimer();
+  </script>
+</div>
+
+ <div class="country-grid">
+        <div class="country-card">
+            <img src="이탈리아국기.png" alt="Italy" class="country-image">
+            <span class="country-name-text">이탈리아</span>
+            <div class="card-buttons">
+                <a href="italy.html" target="_blank">🏛</a>
+                <a href="italy_guide.html" target="_blank">🗺</a>
+            </div>
+        </div>
+
+        <div class="country-card">
+            <img src="프랑스국기.png" alt="France" class="country-image">
+            <span class="country-name-text">프랑스</span>
+            <div class="card-buttons">
+                <a href="france.html" target="_blank">🗼</a>
+                <a href="france_guide.html" target="_blank">🗺</a>
+            </div>
+        </div>
+
+        <div class="country-card">
+           <img src="스페인국기.png" alt="Spain" class="country-image">
+            <span class="country-name-text">스페인</span>
+            <div class="card-buttons">
+                <a href="spain.html" target="_blank">💃</a>
+                <a href="spain_guide.html" target="_blank">🗺</a>
+            </div>
+        </div>
+
+        <div class="country-card">
+            <img src="미국국기.png" alt="USA" class="country-image">
+            <span class="country-name-text">미국</span>
+            <div class="card-buttons">
+                <a href="USA.html" target="_blank">🗽</a>
+                <a href="usa_guide.html" target="_blank">🗺</a>
+            </div>
+        </div>
+    </div>
+<!-- 퀴즈 박스 -->
+<div class="quiz-box">
+    <h3>✏ 여행 퀴즈</h3>
+    <p class="quiz-question">Q. 이탈리아의 피사의 사탑은 왜 기울어졌을까?</p>
+    <p class="quiz-answer"><span>A.</span> 약한 지반 위에 지어졌기 때문입니다.</p>
+</div>
+<div class="ranking-box">
+    <h3>🔥 인기 여행 국가 TOP 5</h3>
+    <ol>
+        <li>🇫🇷 프랑스</li>
+        <li>🇪🇸 스페인</li>
+        <li>🇺🇸 미국</li>
+        <li>🇮🇹 이탈리아</li>
+        <li>🇯🇵 일본</li>
+    </ol>
+</div>
+<div class="review-box">
+    <h3>💬 여행 후기</h3>
+    <p>"이탈리아에서의 여행은 정말 환상적이었어요! 음식도 맛있고, 풍경도 아름다웠습니다." - 김여행자</p>
+    <p>"프랑스에서의 경험은 잊을 수 없어요. 에펠탑에서의 야경은 정말 멋졌습니다." - 이여행자</p>
+</body>
+</html>
+

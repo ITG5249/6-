@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>이탈리아</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; background-color: #98FB98;}
+
+        .auth-buttons {
+            position: absolute;
+            right: 20px;
+            top: 150px;
+            transform: none;  
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-buttons a {
+            background-color: #f8eee3;
+            color: black;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .auth-buttons a:hover {
+            background-color: #f0d9c1;
+        }
+
+
+        /* 상단 고정 헤더 */
+        .country-header {
+            position: sticky;
+            text-align: center;
+            top: 0;
+            background-color: #98FB98;
+            padding: 20px;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 2px solid black;
+            z-index: 100;
+        }
+        
+          .country-header img {
+            height: 40px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* 네비게이션 탭 */
+        .nav-tab {
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid black;
+            background-color: #98FB98;
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .nav-tab a {
+            padding: 12px 100px;
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+        }
+
+        .nav-tab a:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* 본문 섹션 */
+        .section {
+            padding: 30px;
+            scroll-margin-top: 120px;
+        }
+
+      /* 명소 카드 (사진 중간, 글 사진 아래 중간 배치) */
+.place-card {
+    display: flex;
+    flex-direction: column;  
+    align-items: center;     
+    margin-bottom: 40px;
+    text-align: center;       
+}
+
+.place-card img {
+    width: 100%;              
+    max-width: 650px;         
+    height: 380px;           
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;      
+}
+
+.place-info {
+    max-width: 650px;        
+    width: 100%;
+}
+
+.place-info h3 {
+    font-size: 22px;         
+    margin-bottom: 12px;
+    color: #2e7d32;           
+}
+
+.place-info p {
+    font-size: 15px;          
+    line-height: 1.8;         
+    color: #444;
+}
+    </style>
+</head>
+<body>
+
+    <div class="auth-buttons">
+        <a href="index.html">홈으로 돌아가기</a>
+    </div>
+
+    <!-- 나라 이름 + 국기 이미지 -->
+    <!-- [변경] 헤더에 이탈리아_국기.png 이미지 추가, div에 flex 적용 -->
+    <div class="country-header">
+        <img src="이탈리아국기.png" alt="이탈리아 국기">
+        이탈리아
+    </div>
+
+    <!-- 네비 탭 (원본과 동일한 구조) -->
+    <div class="nav-tab">
+        <a href="#spots">관광명소</a>
+        <a href="#food">대표음식</a>
+        <a href="#climate">기후</a>
+        <a href="#features">특징</a>
+    </div>
+
+    <!-- 관광명소 섹션 (원본 place-card 구조 동일하게 사용) -->
+    <div class="section" id="spots">
+        <h2>관광명소</h2>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: colosseum.jpg
+                https://unsplash.com/s/photos/colosseum-rome 에서 무료 다운로드 후
+                파일명을 colosseum.jpg 로 저장해 같은 폴더에 넣으세요
+            -->
+            <img src="콜로세움.jpg" alt="콜로세움">
+            <div class="place-info-under">
+                <h3>
+                    <span>콜로세움 (Colosseo)</span>
+                    <a href="https://maps.google.com/?q=Colosseum" target="_blank" class="map-link">📍 구글 지도로 위치 보기</a>
+                </h3>
+                <p>약 2,000년 전 건설된 세계 최대의 원형 경기장입니다.</p>
+                <p>높이 48.5m, 최대 5만 명 수용 규모로 유네스코 세계유산에 등재되어 있습니다. 방문 전 온라인 예약을 권장합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: venice.jpg
+                https://unsplash.com/s/photos/venice-canal-gondola 에서 무료 다운로드
+            -->
+            <img src="베네치아.jpg" alt="베네치아">
+            <div class="place-info-under">
+                <h3>
+                    <span>베네치아 운하 (Canal Grande)</span>
+                    <a href="https://maps.google.com/?q=Venice" target="_blank" class="map-link">📍 구글 지도로 위치 보기</a>
+                </h3>
+                <p>100여 개의 섬이 400개 이상의 다리로 연결된 수상도시입니다.</p>
+                <p>전통 목선 곤돌라를 타고 좁은 운하를 누비는 경험이 유명합니다. 성수기에는 입장료가 부과될 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: cinqueterre.jpg
+                https://unsplash.com/s/photos/cinque-terre 에서 무료 다운로드
+            -->
+            <img src="친퀘테레.jpg" alt="친퀘테레">
+            <div class="place-info-under">
+               <h3>
+                    <span>친퀘테레 (Cinque Terre)</span>
+                    <a href="https://maps.google.com/?q=Cinque+Terre" target="_blank" class="map-link">📍 구글 지도로 위치 보기</a>
+                </h3>
+                <p>지중해 절벽에 자리 잡은 5개의 형형색색 마을로 유네스코 세계유산입니다.</p>
+                <p>마을을 잇는 해안 트레킹 코스가 유명하며, 마을 간 이동은 기차가 편리합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: florence.jpg
+                https://unsplash.com/s/photos/florence-duomo 에서 무료 다운로드
+            -->
+            <img src="피렌체_두오모.jpg" alt="피렌체 두오모">
+            <div class="place-info-under">
+                <h3>
+                    <span>피렌체 두오모 (Duomo di Firenze)</span>
+                    <a href="https://maps.google.com/?q=Duomo+di+Firenze" target="_blank" class="map-link">📍 구글 지도로 위치 보기</a>
+                </h3>
+                <p>르네상스 건축의 걸작으로 꼽히는 피렌체 대성당입니다.</p>
+                <p>브루넬레스키가 설계한 붉은 돔은 높이 114m로 피렌체 어디서든 보입니다. 돔 꼭대기에서 전경을 내려다볼 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 대표음식 섹션 -->
+    <div class="section" id="food">
+        <h2>대표음식</h2>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: pizza.jpg
+                https://unsplash.com/s/photos/margherita-pizza 에서 무료 다운로드
+            -->
+            <img src="피자.jpg" alt="이탈리아 피자">
+            <div class="place-info">
+                <h3>피자 (Pizza)</h3>
+                <p>이탈리아 남부 나폴리에서 탄생한 세계적인 음식입니다.</p>
+                <p>토마토 소스, 모짜렐라 치즈, 바질로 만든 마르게리타가 대표적입니다. 나폴리식 피자는 장작 화덕에서 485도로 3분 안에 굽습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: pasta.jpg
+                https://unsplash.com/s/photos/spaghetti-carbonara 에서 무료 다운로드
+            -->
+            <img src="파스타.jpg" alt="이탈리아 파스타">
+            <div class="place-info">
+                <h3>파스타 (Pasta)</h3>
+                <p>이탈리아에는 600종 이상의 파스타가 있습니다.</p>
+                <p>로마의 카르보나라와 카초 에 페페, 볼로냐의 라구 소스가 특히 유명합니다. 진짜 카르보나라에는 크림이 들어가지 않습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <!--
+                사진 파일명: gelato.jpg
+                https://unsplash.com/s/photos/gelato-italy 에서 무료 다운로드
+            -->
+            <img src="젤라토.jpg" alt="젤라토">
+            <div class="place-info">
+                <h3>젤라토 (Gelato)</h3>
+                <p>일반 아이스크림보다 지방 함량이 낮고 맛이 더욱 진한 이탈리아식 아이스크림입니다.</p>
+                <p>피스타치오, 헤이즐넛, 레몬 등 다양한 맛이 있으며 거리 곳곳의 젤라테리아에서 1~2유로에 즐길 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="climate">
+        <h2>기후</h2>
+        <div class="climate-container">
+            <p class="climate-intro">🌤 이탈리아의 계절별 종합 기온 변화 및 추이 콤보 그래프입니다.</p>
+            <div class="chart-box-wrap">
+                <canvas id="italyComboChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- 특징 섹션 -->
+    <!-- [변경] br 대신 ul/li 리스트로 특징 나열 -->
+    <div class="section" id="features">
+        <h2>특징</h2>
+        <ul class="features-list">
+           <li>🏛️ <strong>UNESCO 세계유산 50개 이상.</strong> 전 세계에서 가장 많은 나라 중 하나인데, 사실 콜로세움은 지금도 조금씩 무너지고 있어서 매년 복원 공사 중임.</li>
+<li>👗 <strong>밀라노는 패션의 수도.</strong> 세계 4대 패션위크 도시지만, 현지 직장인들은 오히려 캐주얼하게 입는 편. AC밀란·유벤투스도 밀라노 출신.</li>
+<li>☕ <strong>에스프레소를 서서 마신다.</strong> 바(Bar)에서 30초 안에 마시는 게 정석. 앉아서 마시면 가격이 2배가 되는 카페가 수두룩함.</li>
+<li>🎨 <strong>다빈치, 미켈란젤로, 라파엘로가 다 이탈리아 사람.</strong> 르네상스 거장 3인방이 동시대에 활동했고, 오페라도 여기서 탄생. 문화 밀도가 비정상적으로 높은 나라.</li>
+<li>🍷 <strong>와인 품종만 350종 이상.</strong> 키안티, 바롤로가 유명하지만, 슈퍼마켓에서 파는 1~2유로짜리 와인도 꽤 마실 만하다고 현지인들은 말함.</li>
+<li>🌿 <strong>식사 시간은 곧 여유 시간.</strong> '라 돌체 비타' 문화로 런치만 2시간 넘는 경우가 흔하고, 많은 가게가 오후 2~4시에 문을 닫음(시에스타). 일정 짤 때 꼭 체크할 것.</li>
+        </ul>
+    </div>
+    <iframe
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/SOJMZ8GSs1E"
+    allow="autoplay"
+    allowfullscreen>
+</iframe>
+
+<script>
+        const ctx = document.getElementById('italyComboChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['봄(3-5월)', '여름(6-8월)', '가을(9-11월)', '겨울(12-2월)', '평균추이', '연간최저'],
+                datasets: [
+                    {
+                        // 1단계: 선형 그래프 얹기
+                        type: 'line',
+                        label: '기온 추이선',
+                        data: [62, 85, 95, 70, 64, 40],
+                        borderColor: '#1976d2',
+                        borderWidth: 4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#1976d2',
+                        pointBorderWidth: 3,
+                        pointRadius: 6,
+                        fill: false,
+                        tension: 0, 
+                        order: 1
+                    },
+                    {
+                        // 2단계: 끝이 둥글고 다채로운 색상의 막대그래프 얹기
+                        type: 'bar',
+                        label: '기온 분포',
+                        data: [30, 75, 90, 65, 58, 25],
+                        backgroundColor: [
+                            '#2196f3', // 봄 - 블루 계열
+                            '#f44336', // 여름 - 레드
+                            '#4caf50', // 가을 - 그린
+                            '#ffeb3b', // 겨울 - 옐로우
+                            '#ff9800', // 평균 - 오렌지
+                            '#2196f3'  // 최저 - 블루
+                        ],
+                        borderRadius: {
+                            topLeft: 20,
+                            topRight: 20,
+                            bottomLeft: 0,
+                            bottomRight: 0
+                        },
+                        borderSkipped: false,
+                        barPercentage: 0.45,
+                        order: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false } // 깔끔함을 위해 상단 범례 생략
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { display: false } // 수치 텍스트를 지워 깔끔한 그래픽 연출
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#1976d2',
+                            font: { size: 13, weight: 'bold' }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+</body>
+</html>

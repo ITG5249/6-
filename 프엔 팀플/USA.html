@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>미국</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #FFB6C1; }
+
+        .auth-buttons {
+            position: absolute;
+            right: 20px;
+            top: 150px;
+            transform: none;  
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-buttons a {
+            background-color: #f8eee3;
+            color: black;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .auth-buttons a:hover {
+            background-color: #f0d9c1;
+        }
+
+        .country-header {
+            position: sticky;
+            text-align: center;
+            top: 0;
+            background-color: #FFB6C1;
+            padding: 20px;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 2px solid black;
+            z-index: 100;
+        }
+        .country-header img {
+            width: 50px;
+            height: 35px;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .nav-tab {
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid black;
+            background-color: #FFB6C1;
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .nav-tab a {
+            padding: 12px 60px;
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+        }
+
+        .nav-tab a:hover {
+            background-color: #D8A7B1;
+        }
+
+        .section {
+            padding: 30px;
+            scroll-margin-top: 120px;
+        }
+
+        .section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-left: 5px solid bisque;
+            padding-left: 10px;
+        }
+
+        .place-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+           
+}
+
+.place-card img {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+        .place-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .place-info p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .text-section {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        
+        .chart-container {
+            position: relative;
+            margin: 20px auto;
+            height: 350px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        span{
+            color:aqua;
+        }
+
+        p {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .map-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 16px;
+    background-color: #4B3F72;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.map-btn:hover {
+    background-color: #3a2f5e;
+}
+
+    </style>
+</head>
+<body> 
+
+    <div class="auth-buttons">
+        <a href="index.html">홈으로 돌아가기</a>
+    </div>
+
+    <div class="country-header">
+        <img src="미국국기.png" alt="미국 국기">
+        미국
+    </div>
+   
+    <div class="nav-tab">
+        <a href="#spots">관광명소</a>
+        <a href="#food">대표음식</a>
+        <a href="#climate">기후</a>
+        <a href="#features">문화</a>
+    </div>
+
+    <!-- 관광명소 -->
+    <div class="section" id="spots">
+        <h2>관광명소</h2>
+
+        <div class="place-card">
+            <img src="그랜드캐니언.jpg" alt="그랜드캐니언">
+            <div class="place-info">
+
+                <h3>그랜드 캐니언</h3>
+                <a class="map-btn" href="https://maps.google.com/?q=Grand+Canyon" target="_blank">🗺 지도 보기</a>
+                <br>
+                <p>애리조나주에 위치한 세계적인 자연 명소입니다. 콜로라도강이 수백만 년에 걸쳐 깎아낸 거대한 협곡으로, 깊이는 약 1,600m에 달합니다.</p>
+                <p>매년 600만 명 이상의 관광객이 방문하며, 협곡 트레킹, 헬리콥터 투어, 래프팅 등 다양한 액티비티를 즐길 수 있습니다.그랜드 캐니언은 미국 애리조나주 북부에 위치한 세계 최대 규모의 협곡으로, 1979년 유네스코 세계자연유산으로 등재되었습니다. 콜로라도강이 약 500~600만 년에 걸쳐 암석을 깎아내어 형성된 이 협곡은 길이 약 446km, 너비 최대 29km, 깊이 약 1,600m에 달하는 어마어마한 규모를 자랑합니다. 협곡 벽면에는 20억 년 이상의 지구 역사가 지층으로 새겨져 있어 지질학적으로도 매우 중요한 장소입니다. 방문객들은 사우스 림과 노스 림 두 구역에서 협곡을 감상할 수 있으며, 사우스 림이 접근성이 좋아 더 많은 관광객이 찾습니다. 트레킹, 노새 투어, 헬리콥터 투어, 콜로라도강 래프팅 등 다양한 액티비티가 마련되어 있으며, 일출과 일몰 때 협곡이 붉게 물드는 장관은 평생 잊지 못할 경험을 선사합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="타임스퀘어.jpg" alt="뉴욕">
+            <div class="place-info">
+                <h3>뉴욕 타임스퀘어</h3>
+                <a class="map-btn" href="https://maps.google.com/?q=Times+Square+New+York" target="_blank">🗺 지도 보기</a>
+                <br>
+                <p>세계에서 가장 유명한 광장 중 하나로, 화려한 <span>네온사인</span>과 빌딩들로 가득한 뉴욕의 상징입니다. 브로드웨이 뮤지컬, 쇼핑, 맛집이 밀집해 있습니다.</p>
+                <p>매년 새해 전야에는 볼 드롭 행사가 열려 수십만 명이 모이는 세계적인 축제 명소이기도 합니다.타임스퀘어는 미국 뉴욕시 맨해튼 중심부에 위치한 세계에서 가장 유명한 광장으로, 브로드웨이와 7번가가 교차하는 지점에 자리하고 있습니다. 수백 개의 대형 LED 전광판과 네온사인이 밤낮없이 빛을 발하며 '세계의 교차로'라는 별명답게 하루 평균 약 33만 명이 방문하는 초인기 명소입니다. 1904년부터 신년 전야 볼 드롭 행사가 열려 매년 12월 31일 자정이 되면 수십만 명의 인파가 모여 새해를 함께 맞이합니다. 주변에는 브로드웨이 뮤지컬 극장들이 밀집해 있어 라이온 킹, 오페라의 유령 등 세계적인 공연을 관람할 수 있으며, 대형 쇼핑몰, 유명 레스토랑, 캐릭터 코스튬을 입은 거리 퍼포머들도 광장을 가득 채우고 있어 언제 방문해도 활기차고 다채로운 분위기를 느낄 수 있습니다.</p>
+            </div>
+        </div>
+        <div class="place-card">
+            <img src="자유의여신상.jpg" alt="자유의 여신상">
+            <div class="place-info">
+                <h3>자유의 여신상</h3>
+                <a class="map-btn" href="https://maps.google.com/?q=Statue+of+Liberty" target="_blank">🗺 지도 보기</a>
+                <br>
+                <p>뉴욕 허드슨강 어귀의 리버티 섬에 위치한 미국의 상징적인 랜드마크입니다. 1886년 프랑스가 미국에 선물한 동상으로, 높이가 약 93m에 달합니다.</p>
+                <p>자유와 민주주의를 상징하며, 페리를 타고 섬에 직접 상륙해 왕관 전망대까지 올라가면 맨해튼의 스카이라인을 한눈에 감상할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="옐로스톤.jpg" alt="옐로스톤 국립공원">
+            <div class="place-info">
+                <h3>옐로스톤 국립공원</h3>
+                <a class="map-btn" href="https://maps.google.com/?q=Yellowstone+National+Park" target="_blank">🗺 지도 보기</a>
+                <br>
+                <p>미국 최초의 국립공원으로, 와이오밍·몬태나·아이다호 3개 주에 걸쳐 있습니다. 세계 최대 규모의 간헐천인 '올드 페이스full'이 이곳에 있습니다.</p>
+                <p>지열 활동이 활발해 형형색색의 온천과 진흙 화산, 간헐천이 곳곳에 펼쳐지며, 들소·늑대·곰 등 야생동물도 풍부하게 서식합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="라스베가스.jpg" alt="라스베가스">
+            <div class="place-info">
+                <h3>라스베가스</h3>
+                <a class="map-btn" href="https://maps.google.com/?q=Las+Vegas+Strip" target="_blank">🗺 지도 보기</a>
+                <br>
+                <p>네바다주 사막 한가운데 자리한 세계 최대의 <span>엔터테인먼트 도시</span>입니다. '스트립'이라 불리는 메인 도로를 따라 대형 카지노 호텔과 화려한 쇼들이 즐비합니다.</p>
+                <p>서커스, 마술, 팝스타 공연 등 세계 최고 수준의 공연이 매일 열리며, 그랜드 캐니언·앤텔로프 캐니언 등 주변 자연 명소 투어의 거점으로도 인기입니다.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 대표음식 -->
+    <div class="section" id="food">
+        <h2>대표음식</h2>
+
+        <div class="place-card">
+            <img src="햄버거.jpg" alt="햄버거">
+            <div class="place-info">
+                <h3>햄버거</h3>
+            <br>
+                <p>미국을 대표하는 음식으로, 두툼한 패티와 신선한 채소, 치즈를 겹겹이 쌓아 만듭니다. 패스트푸드부터 고급 레스토랑까지 다양한 형태로 즐길 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="bbq.jpg" alt="바베큐">
+            <div class="place-info">
+                <h3>바베큐 (BBQ)</h3>
+                <br>
+                <p>텍사스, 테네시 등 남부 지방의 대표 음식입니다. 소고기, 돼지고기를 훈연 방식으로 오랜 시간 천천히 구워내며, 지역마다 소스와 방식이 다릅니다.</p>
+            </div>
+        </div>
+        
+        <div class="place-card">
+            <img src="클램차우더.jpg" alt="클램 차우더">
+            <div class="place-info">
+                <h3>클램 차우더</h3>
+                <br>
+                <p>조개와 감자, 크림을 넣어 끓인 진한 수프로, 샌프란시스코와 보스턴의 명물 음식입니다. 특히 빵을 그릇처럼 파낸 '브레드 볼'에 담아 먹는 방식이 유명합니다.</p>
+                <p>보스턴식은 크림 베이스, 맨해튼식은 토마토 베이스로 나뉘며, 각 지역의 개성 있는 레시피가 미국 전역에서 사랑받고 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="애플파이.jpg" alt="애플 파이">
+            <div class="place-info">
+                <h3>애플 파이</h3>
+                <br>
+                <p>미국인들이 가장 사랑하는 디저트로, 'As American as apple pie'라는 표현이 있을 만큼 미국 문화의 상징입니다. 바삭한 파이 크러스트 안에 시나몬 향 사과 필링이 가득합니다.</p>
+                <p>추수감사절 같은 명절에 빠지지 않는 음식이며, 바닐라 아이스크림을 곁들인 '애플 파이 à la mode'로 즐기는 것이 대표적인 방식입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="핫도그.jpg" alt="핫도그">
+            <div class="place-info">
+                <h3>핫도그</h3>
+                <br>
+                <p>긴 번 사이에 소시지를 넣고 머스타드, 케첩, 양파, 렐리시 등을 올려 먹는 미국의 국민 간식입니다. 야구장에서 즐기는 핫도그는 특별한 문화적 경험으로 손꼽힙니다.</p>
+                <p>뉴욕 거리 노점의 핫도그는 관광 명물로 유명하며, 시카고식 핫도그처럼 도시마다 고유한 토핑 스타일이 존재합니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기후 -->
+    <div class="section" id="climate">
+        <h2>기후</h2>
+        <div class="text-section">
+            <p>미국은 국토가 넓어 지역마다 기후가 매우 다양합니다.</p>
+            <br>
+            <p>🌞 <b>남부 (플로리다, 텍사스)</b> — 아열대성 기후로 연중 따뜻하고 습합니다. 여름에는 허리케인이 발생하기도 합니다.</p>
+            <br>
+            <p>❄️ <b>북부 (뉴욕, 시카고)</b> — 대륙성 기후로 여름은 덥고 겨울은 매우 춥습니다. 시카고는 강한 바람으로 유명합니다.</p>
+            <br>
+            <p>🌵 <b>서부 (캘리포니아, 애리조나)</b> — 지중해성 기후와 사막 기후가 혼재합니다. 캘리포니아는 연중 온화하고 맑은 날씨가 많습니다.</p>
+            <br>
+            <p>여행 최적 시기는 봄(4~5월)과 가을(9~10월)로, 날씨가 온화하고 관광하기 좋습니다.</p>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="newYorkComboChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 스크립트 위치는 동일 -->
+    <script>
+        const ctx = document.getElementById('newYorkComboChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['봄(3-5월)', '여름(6-8월)', '가을(9-11월)', '겨울(12-2월)', '평균추이', '연간최저'],
+                datasets: [
+                    {
+                        type: 'line',
+                        label: '기온 추이선',
+                        data: [61, 84, 67, 40, 63, 26],
+                        borderColor: '#1a237e',
+                        borderWidth: 4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#1a237e',
+                        pointBorderWidth: 3,
+                        pointRadius: 6,
+                        fill: false,
+                        tension: 0, 
+                        order: 1
+                    },
+                    {
+                        type: 'bar',
+                        label: '기온 분포',
+                        data: [45, 76, 54, 32, 52, 15],
+                        backgroundColor: [
+                            '#4fc3f7',
+                            '#e65100',
+                            '#8d6e63',
+                            '#b0bec5',
+                            '#78909c',
+                            '#0d47a1'
+                        ],
+                        borderRadius: {
+                            topLeft: 20,
+                            topRight: 20,
+                            bottomLeft: 0,
+                            bottomRight: 0
+                        },
+                        borderSkipped: false,
+                        barPercentage: 0.45,
+                        order: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { display: false }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#1a237e',
+                            font: { size: 13, weight: 'bold' }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    <div style="text-align: center; margin: 10px 0;">
+        <h2>뉴욕 날씨</h2>
+    </div>
+
+    <!-- 특징 -->
+<div class="section" id="features">
+    <h2>특징</h2>
+    <div class="text-section">
+        <ul>
+            <li><b>🗽 자유의 나라.</b> 개인의 자유와 권리를 최우선으로 여기는 문화가 강하며, 다양성과 포용을 중요한 가치로 삼습니다. 세계 각지에서 이민자들이 모여 만들어진 다문화 국가입니다.</li>
+            <br>
+            <li><b>🎬 엔터테인먼트 강국.</b> 헐리우드 영화 산업은 전 세계 대중문화에 압도적인 영향을 미치며, NBA·NFL·MLB 등 스포츠 리그도 세계 최고 수준입니다.</li>
+            <br>
+            <li><b>💵 팁 문화가 일상.</b> 식당, 택시, 호텔 등 대부분의 서비스업에서 15~20%의 팁을 지불하는 것이 일반적입니다. 계산서에 팁 란이 따로 있는 경우가 많습니다.</li>
+            <br>
+            <li><b>🎃 축제를 온 가족이 즐긴다.</b> 할로윈, 추수감사절, 독립기념일(7월 4일) 등 다양한 명절과 축제가 있으며, 지역마다 퍼레이드와 행사가 성대하게 열립니다.</li>
+            <br>
+            <li><b>🚗 차 없이는 생활이 불편하다.</b> 대중교통이 발달한 뉴욕 등 일부 도시를 제외하면 대부분의 지역에서 자동차가 필수입니다. 드라이브스루 문화도 여기서 시작됐습니다.</li>
+            <br>
+            <li><b>🍔 음식 양이 어마어마하다.</b> 레스토랑에서 나오는 음식 양이 한국 기준으로 보통 1.5~2인분 수준입니다. 남기면 테이크아웃 박스에 싸가는 문화가 자연스럽습니다.</li>
+        </ul>
+        <br><br><br>
+    </div>
+</div>
+    <div style="text-align: center; margin: 40px 0;">
+       <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/h3fUgOKFMNU"
+        allow="autoplay"
+        allowfullscreen
+        >
+    </iframe>
+    </div>
+</body>
+</html>

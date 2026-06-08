@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+    <link rel="stylesheet" href="login_css.css">
+</head>
+<body>
+
+<div class="login-container">
+    <h2>로그인</h2>
+
+    <div class="form-group">
+        <label for="username">아이디</label>
+        <input type="text" id="username" placeholder="아이디 입력">
+    </div>
+
+    <div class="form-group">
+        <label for="password">비밀번호</label>
+        <input type="password" id="password" placeholder="비밀번호 입력">
+    </div>
+
+    <button class="login-btn" onclick="login()">로그인</button>
+
+    <p class="signup-link">계정이 없으신가요? <a href="signup.html">회원가입</a></p>
+</div>
+
+<script>
+    function doLogin() {
+        const id = document.getElementById('username').value;
+        const pw = document.getElementById('password').value;
+
+        if (id === '' || pw === '') {
+            alert('아이디와 비밀번호를 입력해주세요!');
+            return;
+        }
+        alert('로그인 되었습니다!');
+        window.location.href = 'index.html';
+    }
+    function login() {
+    const username = document.getElementById('username').value;
+    localStorage.setItem('user', username); 
+    window.location.href = 'index.html';   
+}
+</script>
+
+</body>
+</html>

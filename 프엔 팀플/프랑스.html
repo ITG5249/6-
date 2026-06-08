@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>나라 상세페이지</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { background-color: #e8f4fd; }
+
+        /* 상단 고정 헤더 */
+        .country-header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #1a6eb5, #4aa3df);
+            color: white;
+            padding: 20px;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 2px solid #1a6eb5;
+            z-index: 100;
+        }
+
+        /* 네비게이션 탭 */
+        .nav-tab {
+            display: flex;
+            border-bottom: 2px solid #4aa3df;
+            background-color: #d0eaf8;
+            position: sticky;
+            top: 72px;
+            z-index: 99;
+        }
+
+        .nav-tab a {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+        }
+
+        .nav-tab a:hover {
+            background-color: #b3d9f0;
+        }
+
+        /* 본문 섹션 */
+        .section {
+            padding: 30px;
+            scroll-margin-top: 120px;
+        }
+
+        /* 명소 카드 (사진 왼쪽, 글 오른쪽) */
+        .place-card {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .place-card img {
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .place-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .place-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* 여행 가이드 섹션 */
+        .guide-box {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-left: 5px solid #4aa3df;
+        }
+
+        .guide-box h3 {
+            font-size: 18px;
+            margin-bottom: 14px;
+            color: #1a6eb5;
+        }
+
+        .guide-box p, .guide-box li {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        .guide-box ul { padding-left: 20px; }
+        .guide-box li { margin-bottom: 6px; }
+
+        /* 주의사항 아이템 */
+        .warning-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #f0f8ff;
+            border-radius: 8px;
+        }
+
+        /* 영상 자리 */
+        .video-placeholder {
+            display: block;
+            background: #1a1a2e;
+            border-radius: 12px;
+            aspect-ratio: 16/9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+        .video-placeholder .play { font-size: 48px; margin-bottom: 8px; }
+        .video-placeholder p { font-size: 14px; color: #aaa; }
+
+        /* 인사말 카드 */
+        .phrase-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+        .phrase-card .korean { font-size: 14px; color: #888; width: 80px; flex-shrink: 0; }
+        .phrase-card .foreign { font-size: 18px; font-weight: bold; color: #1a6eb5; flex: 1; }
+        .phrase-card .pronounce { font-size: 13px; color: #aaa; }
+        .phrase-card a {
+            font-size: 12px; padding: 4px 12px;
+            background: #1a6eb5; color: white;
+            border-radius: 20px; text-decoration: none; flex-shrink: 0;
+        }
+        .phrase-card a:hover { background: #145a9e; }
+    </style>
+</head>
+<body>
+
+    <!-- 나라 이름 -->
+    <div class="country-header">🇫🇷 프랑스</div>
+
+    <!-- 네비 탭 -->
+    <div class="nav-tab">
+        <a href="#spots">관광명소</a>
+        <a href="#food">대표음식</a>
+        <a href="#climate">기후</a>
+        <a href="#features">특징</a>
+        <a href="#guide">여행 가이드</a>
+    </div>
+
+    <!-- 관광명소 섹션 -->
+    <div class="section" id="spots">
+        <h2>관광명소</h2><br>
+
+        <div class="place-card">
+            <img src="에펠탑.jpg" alt="에펠탑 사진">
+            <div class="place-info">
+                <h3>에펠탑 (Tour Eiffel)</h3>
+                <p>1889년 파리 만국박람회를 기념해 건축가 구스타브 에펠이 설계한 높이 330m의 철제 탑입니다. 프랑스를 대표하는 랜드마크로 매일 전 세계 수많은 관광객이 찾습니다.</p>
+                <p>낮에는 샹드마르스 공원에서 올려다보는 우아한 실루엣이, 밤에는 매 정시마다 5분간 펼쳐지는 황금빛 조명쇼가 압권입니다. 2층 또는 최상층 전망대에서 파리 전경을 한눈에 내려다볼 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="루브르_박물관.jpg" alt="루브르 박물관">
+            <div class="place-info">
+                <h3>루브르 박물관 (Musée du Louvre)</h3>
+                <p>세계 3대 박물관 중 하나로, 모나리자와 밀로의 비너스 등 인류 역사의 걸작 35,000여 점을 소장하고 있습니다. 옛 왕궁 건물에 자리하며 유리 피라미드 입구로도 유명합니다.</p>
+                <p>내부를 완전히 둘러보려면 며칠이 걸릴 만큼 방대합니다. <strong style="color:#c0392b;">화요일은 휴관</strong>이며, 방문 1~2개월 전 사전 예약을 강력히 권장합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="베르사유_궁전.jpg" alt="베르사유 궁전">
+            <div class="place-info">
+                <h3>베르사유 궁전 (Château de Versailles)</h3>
+                <p>루이 14세가 절대 왕정의 위엄을 상징하기 위해 증축한 궁전으로, 수백 개의 방과 광활한 정원이 어우러진 인류 역사상 가장 화려한 건축물 중 하나입니다.</p>
+                <p>금빛 장식이 가득한 <strong>'거울의 방(Galerie des Glaces)'</strong>이 핵심 볼거리입니다. 파리에서 RER C선을 타면 약 40분 만에 도착할 수 있어 당일치기 여행으로도 인기입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="몽생미셸.jpg" alt="몽생미셸">
+            <div class="place-info">
+                <h3>몽생미셸 (Mont-Saint-Michel)</h3>
+                <p>밀물 때 바다로 둘러싸이는 신비로운 섬 위에 중세 수도원이 우뚝 솟아 있는 프랑스 북서부의 절경입니다. 유네스코 세계문화유산으로, 조수간만의 차가 유럽 최대 수준이어서 시간대에 따라 전혀 다른 풍경을 선사합니다.</p>
+                <p>섬 내부 골목을 거닐며 중세 분위기를 느끼고, 정상 수도원에서 내려다보는 전경은 평생 잊을 수 없는 장관입니다. 파리에서 TGV와 버스를 이용해 약 3시간이면 도착합니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="니스_코트다쥐르.jpg" alt="니스 코트다쥐르">
+            <div class="place-info">
+                <h3>니스 & 코트다쥐르 (Côte d'Azur)</h3>
+                <p>지중해 해안을 따라 약 3.5km 뻗은 '프롬나드 데 장글레'는 세계에서 가장 아름다운 해안 산책로 중 하나입니다. 에메랄드빛 바다와 고급 리조트, 카지노, 레스토랑이 즐비한 화려한 휴양지입니다.</p>
+                <p>인근의 칸에서는 매년 5월 세계적인 칸 영화제가 열리며, 향수의 도시 그라스와 모나코 왕국도 근교에 위치합니다. <strong>6월~9월 초가 여행 최적기</strong>입니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 대표음식 섹션 -->
+    <div class="section" id="food">
+        <h2>대표음식</h2><br>
+
+        <div class="place-card">
+            <img src="바게트.jpg" alt="바게트">
+            <div class="place-info">
+                <h3>바게트 (Baguette)</h3>
+                <p>밀가루, 물, 효모, 소금 단 4가지 재료로 만드는 프랑스의 영혼 같은 빵입니다. 겉은 바삭하고 속은 촉촉하며, 프랑스인들은 매일 아침 빵집에서 갓 구운 바게트를 사는 것을 일상으로 삼습니다.</p>
+                <p>치즈나 버터와 함께 먹거나 샌드위치로도 즐기며, 세계인들이 사랑하는 프랑스의 상징적인 음식입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="크루아상.jpg" alt="크루아상">
+            <div class="place-info">
+                <h3>크루아상 (Croissant)</h3>
+                <p>겹겹이 쌓인 버터 페이스트리의 결정체로, 오스트리아에서 기원했지만 19세기 프랑스 제빵사들이 완성한 프랑스의 대표 아침 식사입니다. 얇고 바삭한 황금빛 껍질 아래 부드럽고 가벼운 내부가 특징입니다.</p>
+                <p>카페오레와 함께 먹는 것이 정석이며, 파리의 어느 카페를 방문해도 빠지지 않는 메뉴입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="비프_부르기뇽.jpg" alt="비프 부르기뇽">
+            <div class="place-info">
+                <h3>비프 부르기뇽 (Bœuf Bourguignon)</h3>
+                <p>프랑스 부르고뉴 지방에서 유래한 소고기 스튜입니다. 소고기를 레드와인, 진주 양파, 버섯, 당근과 함께 수 시간 푹 끓여 만들며, 깊고 진한 풍미가 일품입니다.</p>
+                <p>현재는 전 세계 프랑스 레스토랑의 대표 메뉴로 자리 잡았으며, 프랑스 가정식의 정수로 꼽히는 음식입니다.</p>
+            </div>
+        </div>
+
+        <div class="place-card">
+            <img src="마카롱.jpg" alt="마카롱">
+            <div class="place-info">
+                <h3>마카롱 (Macaron)</h3>
+                <p>머랭, 백설탕, 아몬드 가루로 만든 파리의 상징적인 과자입니다. 형형색색의 앙증맞은 모양과 다양한 필링이 특징으로, 여행자들에게 특히 큰 인기를 끕니다.</p>
+                <p>파리의 유명 파티스리 라뒤레(Ladurée)와 피에르 에르메(Pierre Hermé)의 마카롱이 세계적으로 유명합니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 기후 섹션 -->
+    <div class="section" id="climate">
+        <h2>기후</h2><br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            프랑스는 유럽의 대표적인 기후인 <strong>해양성·대륙성·지중해성 기후</strong>가 한 나라 안에 모두 나타나는 다채로운 기후 국가입니다. 4계절이 뚜렷하며 지역에 따라 기온과 강수량 차이가 큽니다. 한국과 달리 여름에 장마가 없어 건조하고 여행하기 쾌적한 편입니다.
+        </p>
+        <br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>봄 (4~6월)</strong> — 평균 10~18°C. 날씨가 온화하고 관광객이 상대적으로 적어 여행 최적기로 꼽힙니다.<br><br>
+            <strong>여름 (7~8월)</strong> — 평균 18~28°C. 성수기로 관광객이 가장 많습니다. 맑고 건조한 날씨가 이어집니다.<br><br>
+            <strong>가을 (9~10월)</strong> — 평균 10~18°C. 봄과 함께 두 번째 여행 추천 시기입니다. 보르도 등 와인 산지에서는 포도 수확 축제가 열립니다.<br><br>
+            <strong>겨울 (11~3월)</strong> — 평균 2~8°C. 저온다습한 환경으로 체감온도가 낮게 느껴집니다. 알자스 지방의 크리스마스 마켓이 유명합니다.
+        </p>
+    </div>
+
+    <!-- 특징 섹션 -->
+    <div class="section" id="features">
+        <h2>특징</h2><br>
+        <p style="font-size:14px; line-height:1.9; color:#444; max-width:800px;">
+            <strong>① 세계 최고의 관광 대국</strong><br>
+            연간 약 9천만 명이 방문하는 지구상에서 가장 많이 찾는 나라입니다.<br><br>
+            <strong>② 예술과 문화의 중심지</strong><br>
+            루브르, 오르세, 퐁피두 등 세계 최고 수준의 미술관이 즐비하며, 인상주의·낭만주의 등 수많은 예술 사조가 프랑스에서 탄생했습니다.<br><br>
+            <strong>③ 미식과 와인의 나라</strong><br>
+            보르도, 부르고뉴, 샹파뉴 등 세계적 와인 산지를 보유하며, 프랑스 요리는 유네스코 인류무형문화유산으로 등재되어 있습니다.<br><br>
+            <strong>④ 유네스코 세계유산의 보고</strong><br>
+            몽생미셸, 베르사유 궁전, 루아르 계곡의 성들 등 52개의 유네스코 세계유산을 보유하고 있습니다.<br><br>
+            <strong>⑤ 스포츠 강국</strong><br>
+            1998년과 2018년 FIFA 월드컵 우승국으로, 투르 드 프랑스(사이클), 롤랑가로스(테니스) 등 세계적인 스포츠 이벤트의 개최지이기도 합니다.
+        </p>
+    </div>
+
+    <!-- 여행 가이드 섹션 -->
+    <div class="section" id="guide">
+        <h2>여행 가이드</h2><br>
+
+        <!-- 여행하기 좋은 시기 -->
+        <div class="guide-box">
+            <h3>📅 여행하기 좋은 시기</h3>
+            <p>
+                <strong>🌸 봄 (4~6월) — 강력 추천</strong><br>
+                날씨가 온화하고 관광객이 적어 가장 쾌적하게 여행할 수 있습니다. 꽃이 만개하고 야외 활동하기 좋습니다.<br><br>
+                <strong>🍂 초가을 (9~10월) — 추천</strong><br>
+                선선한 날씨와 함께 와인 수확 축제 등 다양한 행사가 열립니다.<br><br>
+                <strong>☀️ 여름 (7~8월) — 보통</strong><br>
+                날씨는 좋지만 성수기라 인파가 많고 숙박비가 비쌉니다.<br><br>
+                <strong>❄️ 겨울 (11~3월) — 비비추천</strong><br>
+                흐리고 쌀쌀하지만 크리스마스 마켓과 알프스 스키 시즌을 즐길 수 있습니다.
+            </p>
+        </div>
+
+        <!-- 주의할 점 -->
+        <div class="guide-box">
+            <h3>⚠️ 여행 갈 때 주의할 점</h3>
+            <div class="warning-item">
+                <strong>🦺 소매치기 주의</strong>&nbsp;— 파리 지하철, 에펠탑 주변, 몽마르트르 언덕은 소매치기 다발 지역입니다. 가방은 앞으로 메고 귀중품은 분산 보관하세요.
+            </div>
+            <div class="warning-item">
+                <strong>🕐 점심시간 휴무</strong>&nbsp;— 일부 소규모 상점은 점심시간(12~14시)에 문을 닫습니다. 방문 전 영업시간을 꼭 확인하세요.
+            </div>
+            <div class="warning-item">
+                <strong>🚌 파업(그레브) 가능성</strong>&nbsp;— 프랑스는 파업이 잦습니다. 여행 전 교통 파업 여부를 반드시 확인하세요.
+            </div>
+            <div class="warning-item">
+                <strong>💳 현금 준비</strong>&nbsp;— 대부분 카드 결제가 되지만 소규모 카페나 시장에서는 현금이 필요할 수 있습니다.
+            </div>
+            <div class="warning-item">
+                <strong>🗣️ 프랑스어 먼저</strong>&nbsp;— 영어를 알아도 먼저 프랑스어로 인사하면 훨씬 친절하게 대응합니다. "Bonjour!"로 시작하세요.
+            </div>
+        </div>
+
+        <!-- 팁 문화 + 영상 -->
+        <div class="guide-box">
+            <h3>💡 알고 가면 좋은 문화 (팁 문화)</h3>
+            <ul>
+                <li>프랑스는 팁이 <strong>의무가 아닙니다.</strong> 서비스 요금(Service compris)이 계산서에 이미 포함되어 있습니다.</li>
+                <li>만족스러운 서비스를 받았다면 잔돈 정도(1~2€)를 테이블에 두는 것이 일반적입니다.</li>
+                <li>고급 레스토랑에서는 청구액의 5~10% 정도를 팁으로 드리기도 합니다.</li>
+                <li>카페에서는 팁을 거의 주지 않아도 됩니다.</li>
+            </ul>
+            <!-- ↓ 여기에 유튜브 링크를 넣으세요 -->
+            <a href="https://youtu.be/h6y2TFG_CUQ?si=r1NPo7_3l15Bg6_c" class="video-placeholder" target="_blank">
+                <div class="play">▶</div>
+                <p>프랑스 여행 꿀팁 영상 보기</p>
+            </a>
+        </div>
+
+        <!-- 인사법 -->
+        <div class="guide-box">
+            <h3>💬 인사법 & 많이 쓰는 말</h3>
+            <!-- ↓ href="여기에_링크" 부분에 발음 영상 링크를 넣으세요 -->
+            <div class="phrase-card">
+                <div class="korean">안녕하세요</div>
+                <div class="foreign">Bonjour</div>
+                <div class="pronounce">봉주르</div>
+                <a href="여기에_링크" target="_blank">발음 듣기</a>
+            </div>
+            <div class="phrase-card">
+                <div class="korean">안녕히계세요</div>
+                <div class="foreign">Au revoir</div>
+                <div class="pronounce">오 르부아르</div>
+                <a href="여기에_링크" target="_blank">발음 듣기</a>
+            </div>
+            <div class="phrase-card">
+                <div class="korean">감사합니다</div>
+                <div class="foreign">Merci</div>
+                <div class="pronounce">메르씨</div>
+                <a href="여기에_링크" target="_blank">발음 듣기</a>
+            </div>
+            <div class="phrase-card">
+                <div class="korean">실례합니다</div>
+                <div class="foreign">Excusez-moi</div>
+                <div class="pronounce">엑스큐제 무아</div>
+                <a href="여기에_링크" target="_blank">발음 듣기</a>
+            </div>
+            <div class="phrase-card">
+                <div class="korean">얼마예요?</div>
+                <div class="foreign">C'est combien ?</div>
+                <div class="pronounce">쎄 꽁비앙?</div>
+                <a href="여기에_링크" target="_blank">발음 듣기</a>
+            </div>
+            <div class="phrase-card">
+                <div class="korean">화장실 어디?</div>
+                <div class="foreign">Où sont les toilettes ?</div>
+                <div class="pronounce">우 쏭 레 뚜왈렛?</div>
+                <a href="여기에_링크" target="_blank">발음 듣기</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
